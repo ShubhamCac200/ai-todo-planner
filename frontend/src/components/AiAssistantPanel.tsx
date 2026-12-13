@@ -179,126 +179,126 @@ export default function AiAssistantPanel({
       </div>
 
       {prioritySuggestion && (
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-indigo-200 bg-white p-3 text-xs">
-          <div>
-            <span className="font-semibold">Suggested Priority:</span>{" "}
-            <span className="uppercase">{prioritySuggestion.priority}</span> —{" "}
-            {prioritySuggestion.reason}
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={async () => {
-                await onApplyPriorityAndCategory(prioritySuggestion.taskId, {
-                  priority: prioritySuggestion.priority,
-                });
-                setPrioritySuggestion(null);
-              }}
-              className="rounded bg-indigo-600 px-2.5 py-1 font-medium text-white"
-            >
-              Approve
-            </button>
-            <button
-              type="button"
-              onClick={() => setPrioritySuggestion(null)}
-              className="text-slate-500"
-            >
-              Dismiss
-            </button>
-          </div>
-        </div>
-      )}
-
-      {categorySuggestion && (
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-indigo-200 bg-white p-3 text-xs">
-          <div>
-            <span className="font-semibold">Suggested Category:</span>{" "}
-            {categorySuggestion.category} — {categorySuggestion.reason}
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={async () => {
-                await onApplyPriorityAndCategory(categorySuggestion.taskId, {
-                  category: categorySuggestion.category,
-                });
-                setCategorySuggestion(null);
-              }}
-              className="rounded bg-indigo-600 px-2.5 py-1 font-medium text-white"
-            >
-              Approve
-            </button>
-            <button
-              type="button"
-              onClick={() => setCategorySuggestion(null)}
-              className="text-slate-500"
-            >
-              Dismiss
-            </button>
-          </div>
-        </div>
-      )}
-
-      {subtaskSuggestion && (
-        <div className="mt-3 rounded-lg border border-indigo-200 bg-white p-3 text-xs">
-          <p className="mb-2 font-semibold">Suggested Subtasks:</p>
-          <ul className="mb-2 list-disc space-y-1 pl-5 text-slate-700">
-            {subtaskSuggestion.subtasks.map((s, i) => (
-              <li key={i}>{s}</li>
-            ))}
-          </ul>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={async () => {
-                await onSaveSubtasks(
-                  subtaskSuggestion.taskId,
-                  subtaskSuggestion.subtasks
-                );
-                setSubtaskSuggestion(null);
-              }}
-              className="rounded bg-indigo-600 px-2.5 py-1 font-medium text-white"
-            >
-              Approve &amp; Save Subtasks
-            </button>
-            <button
-              type="button"
-              onClick={() => setSubtaskSuggestion(null)}
-              className="text-slate-500"
-            >
-              Dismiss
-            </button>
-          </div>
-        </div>
-      )}
-
-      {dailyPlan && (
-        <div className="mt-3 rounded-lg border border-indigo-200 bg-white p-3 text-xs">
-          <div className="mb-2 flex items-center justify-between">
-            <p className="font-semibold text-indigo-950">{dailyPlan.summary}</p>
-            <button
-              type="button"
-              onClick={() => setDailyPlan(null)}
-              className="text-slate-500"
-            >
-              Close
-            </button>
-          </div>
-          <div className="space-y-1.5">
-            {dailyPlan.schedule.map((block, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col rounded bg-slate-50 p-2 sm:flex-row sm:items-center sm:justify-between"
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-indigo-200 bg-white p-3 text-xs text-slate-800">
+            <div>
+              <span className="font-semibold">Suggested Priority:</span>{" "}
+              <span className="uppercase">{prioritySuggestion.priority}</span> —{" "}
+              {prioritySuggestion.reason}
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={async () => {
+                  await onApplyPriorityAndCategory(prioritySuggestion.taskId, {
+                    priority: prioritySuggestion.priority,
+                  });
+                  setPrioritySuggestion(null);
+                }}
+                className="rounded bg-indigo-600 px-2.5 py-1 font-medium text-white"
               >
-                <span className="font-medium text-indigo-700">
-                  {block.time_block} — {block.title}
-                </span>
-                <span className="text-slate-600">{block.reason}</span>
-              </div>
-            ))}
+                Approve
+              </button>
+              <button
+                type="button"
+                onClick={() => setPrioritySuggestion(null)}
+                className="text-slate-500"
+              >
+                Dismiss
+              </button>
+            </div>
           </div>
-        </div>
       )}
-    </section>
-  );
+
+          {categorySuggestion && (
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-indigo-200 bg-white p-3 text-xs text-slate-800">
+                <div>
+                  <span className="font-semibold">Suggested Category:</span>{" "}
+                  {categorySuggestion.category} — {categorySuggestion.reason}
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await onApplyPriorityAndCategory(categorySuggestion.taskId, {
+                        category: categorySuggestion.category,
+                      });
+                      setCategorySuggestion(null);
+                    }}
+                    className="rounded bg-indigo-600 px-2.5 py-1 font-medium text-white"
+                  >
+                    Approve
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCategorySuggestion(null)}
+                    className="text-slate-500"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+      )}
+
+              {subtaskSuggestion && (
+                  <div className="mt-3 rounded-lg border border-indigo-200 bg-white p-3 text-xs text-slate-800">
+                    <p className="mb-2 font-semibold">Suggested Subtasks:</p>
+                    <ul className="mb-2 list-disc space-y-1 pl-5 text-slate-700">
+                      {subtaskSuggestion.subtasks.map((s, i) => (
+                        <li key={i}>{s}</li>
+                      ))}
+                    </ul>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await onSaveSubtasks(
+                            subtaskSuggestion.taskId,
+                            subtaskSuggestion.subtasks
+                          );
+                          setSubtaskSuggestion(null);
+                        }}
+                        className="rounded bg-indigo-600 px-2.5 py-1 font-medium text-white"
+                      >
+                        Approve &amp; Save Subtasks
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSubtaskSuggestion(null)}
+                        className="text-slate-500"
+                      >
+                        Dismiss
+                      </button>
+                    </div>
+                  </div>
+      )}
+
+                  {dailyPlan && (
+                    <div className="mt-3 rounded-lg border border-indigo-200 bg-white p-3 text-xs">
+                      <div className="mb-2 flex items-center justify-between">
+                        <p className="font-semibold text-indigo-950">{dailyPlan.summary}</p>
+                        <button
+                          type="button"
+                          onClick={() => setDailyPlan(null)}
+                          className="text-slate-500"
+                        >
+                          Close
+                        </button>
+                      </div>
+                      <div className="space-y-1.5">
+                        {dailyPlan.schedule.map((block, idx) => (
+                          <div
+                            key={idx}
+                            className="flex flex-col rounded bg-slate-50 p-2 sm:flex-row sm:items-center sm:justify-between"
+                          >
+                            <span className="font-medium text-indigo-700">
+                              {block.time_block} — {block.title}
+                            </span>
+                            <span className="text-slate-600">{block.reason}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </section>
+              );
 }
